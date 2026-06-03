@@ -1,0 +1,23 @@
+# nodewatch example configuration.
+# Copy to config.yaml and adjust to your targets.
+
+# Address the Prometheus /metrics endpoint listens on.
+listen_addr: ":2112"
+
+targets:
+  # A plain HTTP health check: any 2xx/3xx response counts as "up".
+  - name: "example-http"
+    type: "http"
+    url: "https://example.com"
+    interval: "10s"
+    timeout: "5s"
+
+  # A JSON-RPC check against an EVM node. "up" only if the node returns a
+  # valid, error-free JSON-RPC response — a 200 OK alone is not enough.
+  # Swap this URL for a Nexus testnet RPC endpoint when one is available.
+  - name: "ethereum-sepolia-rpc"
+    type: "jsonrpc"
+    url: "https://ethereum-sepolia-rpc.publicnode.com"
+    rpc_method: "eth_blockNumber"
+    interval: "15s"
+    timeout: "5s"

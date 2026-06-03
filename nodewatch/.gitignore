@@ -1,0 +1,15 @@
+# Binaries
+/nodewatch
+*.exe
+*.out
+
+# Local config (keep config.example.yaml committed)
+config.yaml
+
+# Env / secrets
+.env
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
